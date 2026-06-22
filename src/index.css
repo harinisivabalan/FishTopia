@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Light Ocean Theme */
+    --background: 190 100% 97%;
+    --foreground: 200 30% 15%;
+
+    --card: 180 100% 98%;
+    --card-foreground: 200 30% 15%;
+
+    --popover: 180 100% 98%;
+    --popover-foreground: 200 30% 15%;
+
+    --primary: 180 100% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 50% 85%;
+    --secondary-foreground: 200 30% 15%;
+
+    --muted: 180 40% 90%;
+    --muted-foreground: 200 20% 40%;
+
+    --accent: 175 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 30% 85%;
+    --input: 180 30% 85%;
+    --ring: 180 100% 35%;
+
+    --success: 160 100% 40%;
+    --warning: 40 100% 50%;
+    --info: 200 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Oceanic gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(180, 100%, 35%) 0%, hsl(190, 100%, 45%) 50%, hsl(175, 100%, 55%) 100%);
+    --gradient-wave: linear-gradient(180deg, hsl(180, 100%, 98%) 0%, hsl(180, 80%, 90%) 100%);
+    --gradient-glow: radial-gradient(circle at center, hsl(180, 100%, 45% / 0.3), transparent 70%);
+    
+    /* Shadows with glow */
+    --shadow-glow: 0 0 30px hsl(180, 100%, 45% / 0.3);
+    --shadow-card: 0 4px 20px hsl(180, 50%, 30% / 0.1);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Dark Ocean Theme */
+    --background: 210 100% 8%;
+    --foreground: 180 100% 95%;
+
+    --card: 210 90% 12%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 210 90% 12%;
+    --popover-foreground: 180 100% 95%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 210 100% 8%;
+
+    --secondary: 200 80% 20%;
+    --secondary-foreground: 180 100% 95%;
+
+    --muted: 200 60% 18%;
+    --muted-foreground: 180 40% 65%;
+
+    --accent: 175 100% 55%;
+    --accent-foreground: 210 100% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 60% 20%;
+    --input: 200 60% 20%;
+    --ring: 180 100% 50%;
+
+    --success: 160 100% 40%;
+    --warning: 40 100% 50%;
+    --info: 200 100% 50%;
+
+    /* Dark oceanic gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(210, 100%, 8%) 0%, hsl(200, 90%, 15%) 50%, hsl(180, 80%, 25%) 100%);
+    --gradient-wave: linear-gradient(180deg, hsl(210, 90%, 12%) 0%, hsl(200, 80%, 18%) 100%);
+    --gradient-glow: radial-gradient(circle at center, hsl(180, 100%, 50% / 0.2), transparent 70%);
+    
+    /* Darker shadows with cyan glow */
+    --shadow-glow: 0 0 40px hsl(180, 100%, 50% / 0.4);
+    --shadow-card: 0 8px 30px hsl(180, 80%, 10% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .gradient-ocean {
+    background: var(--gradient-ocean);
+  }
+  
+  .gradient-wave {
+    background: var(--gradient-wave);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
